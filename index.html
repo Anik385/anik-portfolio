@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My portfolio</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1a2639;
+            line-height: 1.5;
+            padding: 1.5rem;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 35px -8px rgba(0, 20, 45, 0.15);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+
+        /* ===== SHORT & CLEAN LAYOUT ===== */
+        .top-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(130deg, #ffffff 0%, #f0f5fd 100%);
+            padding: 1.8rem 2rem;
+            border-radius: 2rem;
+        }
+
+        .name-title h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #1e2b3f, #2c3f5c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .name-title .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            background: #dfe9f5;
+            color: #1e3a6b;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 550;
+            border: 1px solid #c0d4eb;
+        }
+
+        .photo-placeholder {
+            background: #b6cbe5;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e3a5f;
+            font-size: 2.5rem;
+            font-weight: 400;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+            border: 3px solid white;
+        }
+
+        .summary-box {
+            background: #eaf0f9;
+            padding: 1.4rem 2rem;
+            border-radius: 2rem;
+            margin-bottom: 2.2rem;
+            font-size: 1.2rem;
+            color: #1d2b41;
+            border-left: 8px solid #2f4f7f;
+        }
+
+        .grid-2c {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.8rem;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 0 6px 14px #e3eaf2;
+            border: 1px solid #dde5ef;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 2px dashed #b7c9e2;
+            padding-bottom: 0.5rem;
+        }
+
+        .skill-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.8rem 0;
+        }
+
+        .pill {
+            background: #e2ebf6;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #10345e;
+        }
+
+        .project-item {
+            margin-top: 1.2rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #d2dfee;
+        }
+
+        .project-item strong {
+            font-size: 1.15rem;
+            color: #102a44;
+        }
+
+        .project-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            background: #ebf2fa;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            color: #1e3a6b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid #b7cde0;
+            transition: 0.15s;
+        }
+
+        .project-links a:hover {
+            background: #d1e2f5;
+        }
+
+        .edu-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .edu-card {
+            background: #f2f7ff;
+            padding: 1rem 1.3rem;
+            border-radius: 1.4rem;
+            flex: 1 1 180px;
+            border: 1px solid #cbd9ec;
+        }
+
+        .contact-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            justify-content: center;
+            margin: 2.2rem 0 1.8rem;
+        }
+
+        .contact-item {
+            background: white;
+            border: 1px solid #bfd3e8;
+            border-radius: 60px;
+            padding: 0.7rem 1.6rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 1rem;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .contact-item i {
+            color: #2b4c7c;
+            font-size: 1.3rem;
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            color: #1e3a5f;
+            font-weight: 500;
+        }
+
+        .reference-box {
+            background: #e6eefa;
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .ref {
+            flex: 1 1 200px;
+        }
+
+        .ref i {
+            width: 1.5rem;
+            color: #1d4e89;
+        }
+
+        hr {
+            border: 1px solid #cdddec;
+            margin: 2rem 0;
+        }
+
+        .edit-note {
+            text-align: center;
+            color: #4e6b8a;
+            background: #e3ecf6;
+            padding: 0.8rem;
+            border-radius: 60px;
+            font-size: 0.95rem;
+        }
+
+        .edit-note i {
+            color: #2563eb;
+        }
+
+        /* mobile */
+        @media (max-width: 600px) {
+            .grid-2c {
+                grid-template-columns: 1fr;
+            }
+
+            .top-wrap {
+                flex-direction: column;
+                align-items: start;
+                gap: 1rem;
+            }
+
+            .page {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- ========== HEADER : ANIK ========== -->
+        <div class="top-wrap">
+            <div class="name-title">
+                <h1>Anik</h1>
+                <div class="badge-row">
+                    <span class="badge">Java · Spring Boot</span>
+                    <span class="badge">Flutter · Angular</span>
+                    <span class="badge">MySQL · Firebase</span>
+                </div>
+            </div>
+            <div class="photo-placeholder">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+        </div>
+
+        <!-- one‑liner intro (short) -->
+        <div class="summary-box">
+            <i class="fas fa-bullseye" style="margin-right: 10px; color:#1f4973;"></i>
+            Master's graduate · building full‑stack apps with Java, Spring Boot & Flutter.
+            Quick learner, clean code, user‑first mindset.
+        </div>
+
+        <!-- ========== 2‑COLUMN SHORT INFO ========== -->
+        <div class="grid-2c">
+            <!-- left: objective + competencies compact -->
+            <div class="card">
+                <h3><i class="fas fa-compass" style="color:#1e4a76;"></i> focus</h3>
+                <p><strong>Objective:</strong> leverage OOP (Java) & Spring Boot for scalable solutions, using
+                    Flutter/Angular for intuitive UIs.</p>
+                <div style="margin: 1rem 0 0.5rem;">
+                    <span class="pill">📊 system analysis</span>
+                    <span class="pill">🗄️ Oracle/MySQL</span>
+                    <span class="pill">🔗 full‑stack integration</span>
+                    <span class="pill">📝 technical writing</span>
+                </div>
+                <p style="margin-top: 0.8rem;"><i class="fas fa-language" style="color:#1f4a74;"></i>
+                    <strong>lang:</strong> Bangla (native) · English (excellent R/W, good verbal)
+                </p>
+            </div>
+            <!-- right: what i bring + unique combo -->
+            <div class="card">
+                <h3><i class="fas fa-rocket" style="color:#1e4a76;"></i> value</h3>
+                <p>Technical depth + communication (advanced degrees in technology & linguistics). Translate complex
+                    requirements → elegant, maintainable code with clear docs.</p>
+                <div style="margin-top: 1rem;">
+                    <span class="pill">🤝 team collaboration</span>
+                    <span class="pill">⚙️ REST APIs</span>
+                    <span class="pill">🔐 JWT · Spring Security</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TECH SKILLS (compact pills) ========== -->
+        <div class="card" style="margin-bottom: 1.8rem;">
+            <h3><i class="fas fa-code"></i> core skills</h3>
+            <div class="skill-pills">
+                <span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Hibernate</span>
+                <span class="pill">Angular</span><span class="pill">TypeScript</span><span class="pill">Flutter</span>
+                <span class="pill">Dart</span><span class="pill">MySQL</span><span class="pill">Oracle 19c</span>
+                <span class="pill">Firebase</span><span class="pill">JWT</span><span class="pill">UML</span>
+                <span class="pill">Git</span><span class="pill">Postman</span><span class="pill">Figma (basic)</span>
+            </div>
+        </div>
+
+        <!-- ========== PROJECTS (short version) ========== -->
+        <h3 style="display: flex; align-items: center; gap:0.6rem; margin: 2rem 0 0.8rem;"><i class="fas fa-folder-open"
+                style="color:#1f4b78;"></i> featured projects</h3>
+        <div class="grid-2c" style="margin-bottom: 0.5rem;">
+            <div class="card project-item">
+                <strong>✈️ Travel & Tour Management System</strong>
+                <div style="margin: 0.4rem 0;">
+                    <span class="pill">Spring Boot</span>
+                    <span class="pill">MySQL</span>
+                    <span class="pill">Angular</span>
+                    <span class="pill">JWT</span>
+                    <span class="pill">REST API</span>
+                </div>
+                <p style="font-size:0.95rem;">Complete travel package management with booking system, payment
+                    integration, tour package CRUD, booking history, and admin dashboard.</p>
+                <div class="project-links">
+                    <a href="#"><i class="fab fa-github"></i> backend</a>
+                    <a href="#"><i class="fab fa-github"></i> frontend</a>
+                </div>
+            </div>
+
+            <div class="card project-item">
+                <strong>📱 Travel Mobile App</strong>
+                <div><span class="pill">Flutter</span> <span class="pill">Spring Boot</span> <span
+                        class="pill">Firebase</span></div>
+                <p style="font-size:0.95rem;">Cross-platform mobile app for travelers: real-time booking, push
+                    notifications for trip updates, offline itinerary access.</p>
+                <div class="project-links">
+                    <a href="#"><i class="fab fa-github"></i> code</a>
+                </div>
+            </div>
+
+            <div class="card project-item">
+                <strong>🧳 Tour Package Admin Panel</strong>
+                <div><span class="pill">Angular</span> <span class="pill">Spring Boot</span> <span
+                        class="pill">MySQL</span></div>
+                <p style="font-size:0.95rem;">Admin dashboard for managing tours, customers, bookings, revenue reports,
+                    and dynamic pricing.</p>
+                <div class="project-links">
+                    <a href="#"><i class="fas fa-external-link-alt"></i> demo</a>
+                </div>
+            </div>
+
+            <div class="card project-item">
+                <strong>🗺️ more travel projects</strong>
+                <p>Tour guide module, payment gateway integration (Stripe), email notifications, and review system.</p>
+                <a href="#"
+                    style="background:#1e3f64; color:white; padding:0.3rem 1rem; border-radius:30px; display:inline-block; margin-top:0.3rem;"><i
+                        class="fab fa-github"></i> view all</a>
+            </div>
+        </div>
+
+        <!-- ========== EDUCATION (short block) ========== -->
+        <div class="card" style="margin: 1.5rem 0;">
+            <h3><i class="fas fa-graduation-cap"></i> education</h3>
+            <div class="edu-row">
+                <div class="edu-card">
+                    <strong>MBA</strong> <br>
+                    Govt. Titumir College (Affiliated) · Accounting<br>
+                    <span style="font-size:0.9rem; color:#2c4b74;">CGPA: 3.36/4.00 · Passing Year: 2023</span>
+                </div>
+                <div class="edu-card">
+                    <strong>BA</strong> <br>
+                    Govt. Titumir College (Affiliated) · Accounting<br>
+                    <span style="font-size:0.9rem; color:#2c4b74;">CGPA: 3.06/4.00 · Passing Year: 2022</span>
+                </div>
+                <div class="edu-card">
+                    <strong>HSC</strong> <br>
+                    B.A.F. Shaheen College, Tejgaon · Business Studies<br>
+                    <span style="font-size:0.9rem; color:#2c4b74;">GPA: 4.83/5.00 · Passing Year: 2015</span>
+                </div>
+                <div class="edu-card">
+                    <strong>SSC</strong> <br>
+                    B.A.F. Shaheen College, Tejgaon · Business Studies<br>
+                    <span style="font-size:0.9rem; color:#2c4b74;">CGPA: 4.78/5.00 · Passing Year: 2017</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CONTACT & REFERENCES (short) ========== -->
+        <div class="contact-strip">
+            <div class="contact-item"><i class="fab fa-github"></i> <a href="#">github.com/anik</a></div>
+            <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="#">linkedin.com/in/anik</a></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> <a href="#">anik@dev.me</a></div>
+            <div class="contact-item"><i class="fas fa-globe"></i> <a href="#">anik.dev</a></div>
+        </div>
+
+        <hr>
+        <!-- note about future editing -->
+        <div class="edit-note">
+            <i class="fas fa-pen-fancy"></i> short version here, later i will complete (add dark mode, more projects,
+            animations).
+            <!-- <strong>just update this HTML and republish → site updates instantly.</strong> -->
+        </div>
+
+        <!-- tiny javascript (optional, shows console message) -->
+        <script>
+            (function () {
+                console.log("✅ Anik's short portfolio · ready to extend later");
+                // you can later add dark mode toggle, project filter, etc.
+            })();
+        </script>
+
+    </div> <!-- /.page -->
+</body>
+
+</html>
